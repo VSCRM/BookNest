@@ -23,6 +23,12 @@
           or one a browser extension tries to inject — has somewhere
           defined to land rather than silently inheriting whatever
           script-src happens to allow.
+        • connect-src lists every backend the browser may call. The deployed
+          backend (Render) hosts BOTH the Rails API (/api/v1) and the auth
+          service (/api/auth) on one origin, so a single entry covers both.
+          If the Render hostname ever changes, update it here AND in
+          .env.production. The localhost entries are for local development
+          only (Docker stack + Vite dev server / HMR websocket).
         • frame-ancestors must be delivered as an HTTP response header —
           it is silently ignored inside a <meta> tag per the CSP spec.
           Set  X-Frame-Options: DENY  and
@@ -39,9 +45,11 @@
         img-src     'self' data: blob: https:
                     http://localhost:8080;
         connect-src 'self'
+                    https://booknest-backend-s2dd.onrender.com
                     http://localhost:8080
                     http://localhost:9000
                     https://api.emailjs.com
+                    ws://localhost:5173
                     ws://localhost:5174;
         object-src  'none';
         base-uri    'self';
@@ -56,13 +64,19 @@
 		/>
 
 		<!-- ─── Favicon ───────────────────────────────────────────── -->
+		<!-- /BookNest/ keeps the path correct under /BookNest/ on GitHub Pages -->
 		<link rel="icon" type="image/svg+xml" href="/BookNest/favicon.svg" />
 
 		<!-- ─── Font preconnect (eliminates 2–3 RTT on first load) ── -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-		<!-- ─── DNS-prefetch for API origins ─────────────────────── -->
+		<!-- ─── Preconnect / DNS-prefetch for API origins ─────────── -->
+		<link
+			rel="preconnect"
+			href="https://booknest-backend-s2dd.onrender.com"
+			crossorigin
+		/>
 		<link rel="dns-prefetch" href="http://localhost:8080" />
 		<link rel="dns-prefetch" href="http://localhost:9000" />
 
@@ -85,7 +99,7 @@
 				}
 			})(window.location);
 		</script>
-		<script type="module" crossorigin src="/BookNest/assets/index-D57T0PaY.js"></script>
+		<script type="module" crossorigin src="/BookNest/assets/index-HKtOZb0L.js"></script>
 		<link rel="modulepreload" crossorigin href="/BookNest/assets/rolldown-runtime-Dd_uD5pT.js">
 		<link rel="modulepreload" crossorigin href="/BookNest/assets/vendor-react-QR0XuK_p.js">
 		<link rel="modulepreload" crossorigin href="/BookNest/assets/vendor-utils-DLiUSaf7.js">
