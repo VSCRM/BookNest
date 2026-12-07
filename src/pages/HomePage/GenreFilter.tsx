@@ -25,6 +25,7 @@ export function GenreFilter({
 					}
 					onClick={() => onChange(cat)}
 					aria-pressed={active === cat}
+					title={cat}
 				>
 					{cat}
 				</button>

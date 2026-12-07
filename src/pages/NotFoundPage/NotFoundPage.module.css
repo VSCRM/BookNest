@@ -99,8 +99,12 @@
 }
 
 .homeLink {
-	display: inline-block;
-	padding: var(--space-3) var(--space-6);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 240px;
+	height: 48px;
+	padding: 0 var(--space-3);
 	font-family: var(--font-mono);
 	font-weight: bold;
 	letter-spacing: 1px;

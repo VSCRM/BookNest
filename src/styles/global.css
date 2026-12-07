@@ -16,6 +16,11 @@
 	--color-white: #ffffff;
 	--color-error: #8b0000;
 	--color-success: #2d6a2d;
+	--color-hover-green: #3a8a3a;
+	--color-danger: #d32f2f;
+	--color-dark-border: #4a3f2c;
+	--color-border-light: #e6e0d4;
+	--transition-fast: all 0.15s ease;
 	--color-gray: #666666;
 	--color-border: #d4cfc7;
 
@@ -70,7 +75,12 @@ ol {
 }
 
 html {
+	/* below 320px the page scrolls sideways instead of squashing/overflowing */
+	min-width: 320px;
 	scroll-behavior: smooth;
+	/* Reserve the scrollbar's space so pages don't shift sideways when it appears */
+	scrollbar-gutter: stable;
+	overscroll-behavior-y: none;
 	/* Prevent text-size adjustment on orientation change (iOS Safari) */
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
@@ -91,7 +101,6 @@ body {
 	font-size: 16px;
 	line-height: 1.6;
 	color: var(--color-dark);
-	overflow-x: hidden;
 	/* Safe-area insets for notched devices (iPhone X+) */
 	padding-left: env(safe-area-inset-left);
 	padding-right: env(safe-area-inset-right);
@@ -128,6 +137,37 @@ button {
 a {
 	color: inherit;
 	text-decoration-skip-ink: auto;
+}
+
+/* ── Custom scrollbar (matches the dark / gold, square BookNest style) ── */
+::-webkit-scrollbar {
+	width: 14px;
+	height: 14px;
+}
+::-webkit-scrollbar-track {
+	background: var(--color-bg-alt);
+	border-left: 2px solid var(--color-dark);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-accent);
+	border: 2px solid var(--color-dark);
+	transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-accent-dim);
+}
+::-webkit-scrollbar-thumb:active {
+	background: var(--color-dark);
+}
+::-webkit-scrollbar-corner {
+	background: var(--color-bg-alt);
+}
+/* Firefox has no ::-webkit-scrollbar — use its own (thinner) properties */
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-accent) var(--color-bg-alt);
+	}
 }
 
 /* Visible focus ring for keyboard users */
@@ -194,6 +234,8 @@ a {
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 .btn {
+	/* fixed minimum width — buttons don't jump when the language changes */
+	min-width: 140px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -256,6 +298,21 @@ a {
 	background: var(--color-error);
 	color: var(--color-white);
 	border-color: var(--color-error);
+}
+
+/* ── Loading / error states ─────────────────────────────────────────────
+   One shared box so spinners and the "Oops" error block always sit at the
+   same height, centred both horizontally and vertically. */
+.page-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 50vh;
+	width: 100%;
+	padding: var(--space-6) var(--space-4);
+	text-align: center;
+	color: var(--color-gray);
 }
 
 /* ── Auth page shell ────────────────────────────────────────────────────── */

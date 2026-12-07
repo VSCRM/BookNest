@@ -5,6 +5,17 @@
 	box-shadow: var(--shadow-card);
 }
 
+.summary {
+	position: relative;
+	padding-right: 200px; /* room for the centred edit button */
+}
+
+.editWrap {
+	margin-top: 24px;
+	padding-top: 24px;
+	border-top: 2px solid var(--color-border-light);
+}
+
 .savedSection {
 	margin-top: 40px;
 }
@@ -26,8 +37,11 @@
 	margin-top: 24px;
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 6px;
-	padding: 10px 20px;
+	width: 170px;
+	height: 44px;
+	padding: 0 12px;
 	background: none;
 	border: 2px solid var(--color-error);
 	color: var(--color-error);
@@ -42,4 +56,10 @@
 .logoutBtn:hover {
 	background: var(--color-error);
 	color: #fff;
+}
+
+@media (max-width: 640px) {
+	.summary {
+		padding-right: 0;
+	}
 }

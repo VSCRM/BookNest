@@ -21,7 +21,10 @@
 }
 
 .btn {
-	padding: 10px 20px;
+	width: 170px; /* fixed — same for both languages */
+	height: 44px;
+	justify-content: center;
+	padding: 0 12px;
 	border: var(--border-std);
 	cursor: pointer;
 	font-family: var(--font-mono);

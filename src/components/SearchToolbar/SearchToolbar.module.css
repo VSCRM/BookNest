@@ -1,0 +1,126 @@
+/*
+ * Shared filter layout for Home and Search.
+ *
+ *   [ search field ............ ] [ extra ] [ sort ] [ clear ]
+ *   [   genre chips (centred, same width as the search field)  ]
+ */
+.root {
+	width: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 12px;
+	row-gap: 14px;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.search {
+	min-width: 0;
+}
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+/* Genre row sits in the first column → exactly as wide as the search field */
+.genres {
+	grid-column: 1;
+	display: flex;
+	justify-content: center;
+	min-width: 0;
+}
+
+/* Row 2, right column: clear button, flush with the right edge of the grid */
+.clearCell {
+	grid-column: 2;
+	justify-self: end;
+	min-height: 36px;
+	display: flex;
+	align-items: center;
+}
+
+/* Reserved slot so the search field doesn't change width when "clear" appears */
+.slot {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+.slotHidden {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Shared control look */
+.field {
+	width: 100%;
+	height: 44px;
+	padding: 0 14px;
+	border: var(--border-std);
+	background: var(--color-white);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	color: var(--color-dark);
+	outline: none;
+	transition: var(--transition-fast);
+}
+.field:focus {
+	border-color: var(--color-accent);
+}
+
+.fixedField {
+	width: 190px;
+	flex: 0 0 auto;
+}
+
+.clearBtn {
+	width: 172px; /* same width as the sort button above it */
+	height: 36px;
+	padding: 0 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border: var(--border-std);
+	background: none;
+	color: var(--color-dark);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: var(--transition-fast);
+	white-space: nowrap;
+}
+.clearBtn:hover {
+	background: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+	.root {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.controls {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.fixedField {
+		flex: 1 1 160px;
+		width: auto;
+		min-width: 0;
+	}
+	.genres,
+	.clearCell {
+		grid-column: 1;
+		justify-self: stretch;
+	}
+	.clearBtn {
+		width: 100%;
+	}
+	/* no reserved empty gap on small screens */
+	.clearCell {
+		min-height: 0;
+	}
+	.slotHidden {
+		display: none;
+	}
+}

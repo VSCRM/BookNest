@@ -35,17 +35,7 @@ export function ErrorState({detail, onRetry}: ErrorStateProps): React.ReactEleme
 	};
 
 	return (
-		<div
-			role="alert"
-			style={{
-				display: "flex",
-				flexDirection: "column",
-				alignItems: "center",
-				gap: 12,
-				padding: "48px 24px",
-				textAlign: "center",
-			}}
-		>
+		<div className="page-state" role="alert" style={{gap: 12}}>
 			{/*
 			 * Was a 🫠 emoji glyph. Emoji rendering depends on the OS/browser
 			 * having a colour-emoji font installed — several environments

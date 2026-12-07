@@ -7,6 +7,7 @@ import {useLocale} from "../../i18n/LocaleContext";
 import {BOOK_COVER_PLACEHOLDER} from "../../constants/bookPlaceholder";
 import {orderService} from "../../services/orderService";
 import {ApiError} from "../../services/api";
+import {PageState} from "../../components/ui/PageState";
 import {Spinner} from "../../components/ui/Spinner";
 import {ErrorState} from "../../components/ui/ErrorState";
 import styles from "./CartPage.module.css";
@@ -161,22 +162,20 @@ export function CartPage(): React.ReactElement {
 
 	if (loading) {
 		return (
-			<div className={styles.stateWrap}>
-				<Spinner size={32} label={t.cart.loading} />
-			</div>
+			<PageState role="status">
+				<Spinner size={36} label={t.cart.loading} />
+			</PageState>
 		);
 	}
 
 	if (error) {
 		return (
-			<div className={styles.stateWrap}>
-				<ErrorState
-					detail={error}
-					onRetry={() => {
-						void refresh();
-					}}
-				/>
-			</div>
+			<ErrorState
+				detail={error}
+				onRetry={() => {
+					void refresh();
+				}}
+			/>
 		);
 	}
 

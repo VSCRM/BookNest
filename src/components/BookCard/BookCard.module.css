@@ -1,4 +1,5 @@
 .card {
+	min-width: 220px; /* картка не стискається до безкінечності */
 	background: rgba(255, 255, 255, 0.9);
 	border: var(--border-std);
 	padding: 16px;
@@ -27,13 +28,16 @@
 
 .imageWrap {
 	width: 100%;
-	height: 220px;
+	/* пропорційна рамка: фото завжди заповнює 100% ширини картки
+	   і масштабується разом з нею, а не обрізається по-різному */
+	aspect-ratio: 4 / 3;
 	margin-bottom: 16px;
 	border: var(--border-std);
 	overflow: hidden;
 }
 
 .imageWrap img {
+	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -49,6 +53,7 @@
 	display: flex;
 	align-items: center;
 	flex-wrap: nowrap;
+	min-height: 26px;
 	gap: 12px;
 	margin-bottom: 8px;
 	font-size: 12px;
@@ -95,11 +100,28 @@
 
 .title {
 	margin: 12px 0;
+	/* always exactly two lines tall; longer titles end with "…" */
+	line-height: 1.2;
+	height: 2.4em;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
 }
 
 .description {
-	flex-grow: 1;
+	/* always exactly two lines tall; longer text ends with "…" */
 	font-size: 14px;
+	line-height: 1.6;
+	height: 3.2em;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
 	color: var(--color-gray);
 }
 
@@ -112,8 +134,14 @@
 	margin-top: auto;
 	padding-top: 15px;
 	display: flex;
-	align-items: center;
+	flex-wrap: wrap;
+	align-items: stretch;
 	gap: 10px;
+}
+.actionsRow > .actions,
+.actionsRow > .addToCartWrap {
+	flex: 1 1 120px;
+	min-width: 0;
 }
 .actionsRow .actions {
 	margin-top: 0;
@@ -128,6 +156,14 @@
 .btnAddToCart {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-width: 0;
+	height: 44px;
+	padding-left: 8px;
+	padding-right: 8px;
+	overflow: hidden;
+	white-space: nowrap;
 	gap: 8px;
 	padding: 9px 16px;
 	background: var(--color-primary, #a64b2a);
@@ -183,6 +219,14 @@
 .btnSave {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-width: 0;
+	height: 44px;
+	padding-left: 8px;
+	padding-right: 8px;
+	overflow: hidden;
+	white-space: nowrap;
 	gap: 8px;
 	padding: 9px 16px;
 	background: var(--color-dark);

@@ -40,10 +40,18 @@
 }
 
 .editBtn {
+	/* centred vertically inside the profile summary block */
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 6px;
-	padding: 9px 18px;
+	width: 170px;
+	height: 44px;
+	padding: 0 12px;
 	background: none;
 	border: var(--border-std);
 	cursor: pointer;
@@ -58,4 +66,12 @@
 .editBtn:hover {
 	background: var(--color-accent);
 	color: var(--color-dark);
+}
+
+@media (max-width: 640px) {
+	.editBtn {
+		position: static;
+		transform: none;
+		width: 100%;
+	}
 }

@@ -25,6 +25,8 @@ export const en = {
 		register: "Sign Up",
 		logoAlt: "BookNest — go to home",
 		mainNav: "Main navigation",
+		menu: "Menu",
+		closeMenu: "Close",
 	},
 
 	// ─── Home page ───────────────────────────────────────────────────────────────
@@ -354,6 +356,8 @@ export const uk: typeof en = {
 		register: "Реєстрація",
 		logoAlt: "BookNest — повернутись на головну",
 		mainNav: "Основна навігація",
+		menu: "Меню",
+		closeMenu: "Закрити",
 	},
 	home: {
 		heading: "Каталог книг",

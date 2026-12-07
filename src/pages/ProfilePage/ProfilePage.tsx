@@ -30,20 +30,24 @@ export function ProfilePage(): React.ReactElement {
 			{saveError && <Toast message={saveError} onClose={() => {}} />}
 
 			<div className={styles.card}>
-				<ProfileInfo user={user} onEdit={toggleEditing} />
+				{/* "Edit" is vertically centred against this whole block (avatar + logout) */}
+				<div className={styles.summary}>
+					<ProfileInfo user={user} onEdit={toggleEditing} />
+					<button className={styles.logoutBtn} onClick={handleLogout}>
+						<LogOut size={16} aria-hidden="true" /> {t.profile.logoutBtn}
+					</button>
+				</div>
 
 				{editing && (
-					<EditProfileForm
-						user={user}
-						onSave={handleSave}
-						onCancel={closeEditing}
-						loading={loading}
-					/>
+					<div className={styles.editWrap}>
+						<EditProfileForm
+							user={user}
+							onSave={handleSave}
+							onCancel={closeEditing}
+							loading={loading}
+						/>
+					</div>
 				)}
-
-				<button className={styles.logoutBtn} onClick={handleLogout}>
-					<LogOut size={16} aria-hidden="true" /> {t.profile.logoutBtn}
-				</button>
 			</div>
 
 			<div className={styles.savedSection}>

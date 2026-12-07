@@ -19,8 +19,11 @@
 .saveBtn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
-	padding: 10px 18px;
+	width: 170px; /* fixed — same in both languages */
+	height: 44px;
+	padding: 0 12px;
 	background: var(--color-dark);
 	color: var(--color-bg);
 	border: var(--border-std);

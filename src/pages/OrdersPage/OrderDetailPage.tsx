@@ -3,6 +3,7 @@ import {Link, useParams} from "react-router";
 import {orderService} from "../../services/orderService";
 import {useLocale} from "../../i18n/LocaleContext";
 import {BOOK_COVER_PLACEHOLDER} from "../../constants/bookPlaceholder";
+import {PageState} from "../../components/ui/PageState";
 import {Spinner} from "../../components/ui/Spinner";
 import type {OrderDetail} from "../../schemas";
 import styles from "./OrdersPage.module.css";
@@ -30,13 +31,13 @@ export function OrderDetailPage(): React.ReactElement {
 		};
 	}, [id, t.orders.notFound]);
 
-	if (error) return <p className={styles.stateWrap}>{error}</p>;
+	if (error) return <PageState role="alert">{error}</PageState>;
 
 	if (!order) {
 		return (
-			<div className={styles.stateWrap}>
-				<Spinner size={32} label={t.cart.loading} />
-			</div>
+			<PageState role="status">
+				<Spinner size={36} label={t.cart.loading} />
+			</PageState>
 		);
 	}
 

@@ -1,13 +1,15 @@
+import {PageState} from "../../components/ui/PageState";
 import {Spinner} from "../../components/ui/Spinner";
+import {useLocale} from "../../i18n/LocaleContext";
 import {BookLayout} from "../../components/BookLayout/BookLayout";
-import styles from "./BookDetailPage.module.css";
 
 export function DetailLoading(): React.ReactElement {
+	const {t} = useLocale();
 	return (
 		<BookLayout>
-			<div className={styles.notFound} role="status">
-				<Spinner size={36} label="Завантаження книги…" />
-			</div>
+			<PageState role="status">
+				<Spinner size={36} label={t.detail.loading} />
+			</PageState>
 		</BookLayout>
 	);
 }

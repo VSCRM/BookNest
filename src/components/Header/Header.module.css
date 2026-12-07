@@ -76,6 +76,23 @@
 	text-decoration: none;
 	font-size: 13px;
 	transition: var(--transition-fast);
+	/* fixed size — independent of the selected language */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	flex: 0 0 auto;
+	width: 116px;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.navLinkWide {
+	width: 184px;
+}
+
+.navLinkIcon {
+	width: 64px;
 }
 
 .navLink:hover {
@@ -91,6 +108,18 @@
 	position: relative;
 	display: inline-flex;
 	align-items: center;
+	gap: 8px;
+}
+
+/* ── Burger menu (narrow screens) ── */
+.navToggle {
+	display: none;
+}
+.navList {
+	display: flex;
+}
+.navLabelMobile {
+	display: none;
 }
 
 .cartBadge {
@@ -100,8 +129,9 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: var(--color-accent, #d4a574);
-	color: var(--color-dark, #2c2416);
+	background: var(--color-danger);
+	color: var(--color-white);
+	box-shadow: 0 0 0 2px var(--color-dark);
 	font-size: 10px;
 	font-weight: 700;
 	line-height: 1;
@@ -123,7 +153,57 @@
 		text-align: center;
 		gap: 15px;
 	}
-	.navLink {
-		padding: 12px 16px;
+	.logoImg {
+		height: 72px;
+	}
+}
+
+@media (max-width: 860px) {
+	.nav {
+		display: block;
+		padding: 0;
+		overflow: visible;
+	}
+	.navToggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: 100%;
+		min-height: 48px;
+		background: none;
+		border: none;
+		color: var(--color-bg);
+		font-family: var(--font-mono);
+		font-size: 13px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		cursor: pointer;
+		transition: var(--transition-fast);
+	}
+	.navToggle:hover,
+	.navToggle[aria-expanded="true"] {
+		background: rgba(212, 165, 116, 0.2);
+	}
+	.navList {
+		display: none;
+		flex-direction: column;
+	}
+	.navListOpen {
+		display: flex;
+	}
+	.navLink,
+	.navLinkWide,
+	.navLinkIcon {
+		width: 100%;
+		justify-content: flex-start;
+		text-align: left;
+		padding: 14px 20px;
+		border-right: none;
+		border-top: 1px solid var(--color-dark-border);
+	}
+	.navLabelMobile {
+		display: inline;
 	}
 }

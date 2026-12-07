@@ -3,6 +3,7 @@ import {Link} from "react-router";
 import {PackageOpen} from "lucide-react";
 import {orderService} from "../../services/orderService";
 import {useLocale} from "../../i18n/LocaleContext";
+import {PageState} from "../../components/ui/PageState";
 import {Spinner} from "../../components/ui/Spinner";
 import {ErrorState} from "../../components/ui/ErrorState";
 import {ApiError} from "../../services/api";
@@ -37,18 +38,14 @@ export function OrdersPage(): React.ReactElement {
 	}, [load]);
 
 	if (error) {
-		return (
-			<div className={styles.stateWrap}>
-				<ErrorState detail={error} onRetry={load} />
-			</div>
-		);
+		return <ErrorState detail={error} onRetry={load} />;
 	}
 
 	if (!orders) {
 		return (
-			<div className={styles.stateWrap}>
-				<Spinner size={32} label={t.orders.loading} />
-			</div>
+			<PageState role="status">
+				<Spinner size={36} label={t.orders.loading} />
+			</PageState>
 		);
 	}
 

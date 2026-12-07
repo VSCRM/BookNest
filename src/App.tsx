@@ -26,6 +26,7 @@ import {AuthProvider} from "./context/AuthProvider";
 import {CartProvider} from "./context/CartProvider";
 import {ErrorBoundary} from "./components/ErrorBoundary/ErrorBoundary";
 import {Header} from "./components/Header/Header";
+import {PageState} from "./components/ui/PageState";
 import {Spinner} from "./components/ui/Spinner";
 import config from "./config";
 import {PrivateRoute} from "./router/PrivateRoute";
@@ -97,17 +98,9 @@ function PageFallback(): React.ReactElement {
 	// Rendered inside LocaleProvider — can use useLocale safely.
 	const {t} = useLocale();
 	return (
-		<div
-			style={{
-				display: "flex",
-				justifyContent: "center",
-				alignItems: "center",
-				minHeight: "50vh",
-			}}
-			aria-live="polite"
-		>
+		<PageState aria-live="polite">
 			<Spinner size={36} label={t.detail.loading} />
-		</div>
+		</PageState>
 	);
 }
 

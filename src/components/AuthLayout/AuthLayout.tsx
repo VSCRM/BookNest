@@ -8,9 +8,11 @@ interface AuthLayoutProps {
 
 export function AuthLayout({children, title}: AuthLayoutProps): React.ReactElement {
 	return (
-		<div className={styles.container}>
-			{title && <h2 className={styles.title}>{title}</h2>}
-			{children}
+		<div className={styles.page}>
+			<div className={styles.container}>
+				{title && <h2 className={styles.title}>{title}</h2>}
+				{children}
+			</div>
 		</div>
 	);
 }

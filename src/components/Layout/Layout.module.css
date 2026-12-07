@@ -36,3 +36,16 @@
 	opacity: 0.8;
 	margin-top: 5px;
 }
+
+/* 2K+ screens: allow the catalog grid to grow to four columns */
+@media (min-width: 1600px) {
+	.main {
+		max-width: 1560px;
+	}
+}
+
+@media (max-width: 600px) {
+	.main {
+		padding: 24px 16px;
+	}
+}

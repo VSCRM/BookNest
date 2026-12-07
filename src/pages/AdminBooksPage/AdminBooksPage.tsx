@@ -25,6 +25,7 @@ import {useAdminBooksPage} from "../../hooks/useAdminBooksPage";
 import {BOOK_COVER_PLACEHOLDER} from "../../constants/bookPlaceholder";
 import {FormInput} from "../../forms/shared/FormInput";
 import {Toast} from "../../components/Toast/Toast";
+import {PageState} from "../../components/ui/PageState";
 import {Spinner} from "../../components/ui/Spinner";
 import formStyles from "../../forms/shared/forms.module.css";
 import styles from "./AdminBooksPage.module.css";
@@ -80,7 +81,9 @@ export function AdminBooksPage(): React.ReactElement {
 				</div>
 
 				{loading ? (
-					<Spinner size={28} label={t.admin.loading} />
+					<PageState role="status">
+						<Spinner size={36} label={t.admin.loading} />
+					</PageState>
 				) : books.length === 0 && !isEditing ? (
 					<p className={styles.emptyState}>{t.admin.emptyList}</p>
 				) : (

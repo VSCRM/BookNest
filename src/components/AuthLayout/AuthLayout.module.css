@@ -1,6 +1,15 @@
+.page {
+	/* centres the card in the free area between header and footer */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: max(480px, calc(100vh - 430px));
+}
+
 .container {
 	max-width: 450px;
-	margin: 40px auto;
+	margin: 0 auto;
+	width: 100%;
 	padding: 30px;
 	background: var(--color-white);
 	border: 3px solid var(--color-dark);

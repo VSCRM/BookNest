@@ -8,7 +8,7 @@ export function CardTitle({
 	size?: string;
 }): React.ReactElement {
 	return (
-		<h2 className={styles.title} style={{fontSize: size}}>
+		<h2 className={styles.title} style={{fontSize: size}} title={title}>
 			{title}
 		</h2>
 	);

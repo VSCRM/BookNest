@@ -2,11 +2,17 @@
 	display: flex;
 	gap: 8px;
 	flex-wrap: wrap;
-	flex: 1;
+	justify-content: center;
+	width: 100%;
 }
 
 .btn {
-	padding: 8px 16px;
+	width: 128px; /* fixed chip size — same in both languages */
+	height: 36px;
+	padding: 0 8px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	background: var(--color-dark);
 	color: var(--color-bg);
 	border: var(--border-std);
